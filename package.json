@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Common voluntary carbon market registry interface: CDOP v2.1.0 + ICVCM CCP transparency extensions",
   "private": true,
+  "type": "module",
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "dev": "docker compose up",
