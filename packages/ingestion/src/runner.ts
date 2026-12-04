@@ -34,25 +34,39 @@ export interface RunIngestionOptions<P, C> {
   mapCredit?: (row: C) => NormalisedCredit;
   /** If true, skip projects whose source_project_id already exists (faster reruns) */
   skipExistingProjects?: boolean;
+  /** Alternative to projectsCsvPath: pass pre-parsed rows directly */
+  _projectRows?: P[];
+  /** Required when _projectRows is used */
+  _mapProjectDirect?: (row: P) => NormalisedProject;
 }
 
 export async function runIngestion<P extends Record<string, string>, C extends Record<string, string>>(
   opts: RunIngestionOptions<P, C>
 ): Promise<void> {
-  const { registry, projectsCsvPath, creditsCsvPath, mapProject, mapCredit } = opts;
+  const { registry, projectsCsvPath, creditsCsvPath, mapProject, mapCredit,
+          _projectRows, _mapProjectDirect } = opts;
 
-  const runId = await startRun(registry, projectsCsvPath);
+  const runId = await startRun(registry, projectsCsvPath ?? "<direct>");
   let projectsUpserted = 0;
   let creditsUpserted = 0;
 
   try {
     // ── 1. Ingest projects ───────────────────────────────────────────────────
-    console.log(`[${registry}] Reading projects from ${projectsCsvPath}`);
-    const projectRows = await parseCsv<P>(projectsCsvPath);
+    let projectRows: P[];
+    let effectiveMapProject: (row: P) => NormalisedProject;
+    if (_projectRows && _mapProjectDirect) {
+      projectRows = _projectRows;
+      effectiveMapProject = _mapProjectDirect;
+      console.log(`[${registry}] Using ${projectRows.length} pre-loaded project rows`);
+    } else {
+      console.log(`[${registry}] Reading projects from ${projectsCsvPath}`);
+      projectRows = await parseCsv<P>(projectsCsvPath);
+      effectiveMapProject = mapProject;
+    }
     console.log(`[${registry}] Parsed ${projectRows.length} project rows`);
 
     for (let i = 0; i < projectRows.length; i += BATCH_SIZE) {
-      const batch = projectRows.slice(i, i + BATCH_SIZE).map(mapProject);
+      const batch = projectRows.slice(i, i + BATCH_SIZE).map(effectiveMapProject);
       await upsertProjects(batch);
       projectsUpserted += batch.length;
       process.stdout.write(`\r[${registry}] projects ${projectsUpserted}/${projectRows.length}`);
