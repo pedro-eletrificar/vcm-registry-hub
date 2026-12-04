@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.js.map
+
+# Data files (large CSVs / JSON — ingest locally, never commit)
+data/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# Vercel
+.vercel/
+
+# macOS
+.DS_Store
+
+# TypeScript incremental compilation
+*.tsbuildinfo

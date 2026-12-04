@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vcm-registry-hub/schemas/icvcm/v0.1/Durability_Permanence.icvcm.schema.json",
+  "title": "Durability_Permanence — ICVCM CCP extensions",
+  "description": "Extensions to CDOP Durability_Permanence v2.1.0 to satisfy CCP Criterion 9.4, which requires programs to make publicly available the buffer reserve contents disaggregated by mitigation activity, activity type, and vintage. Base CDOP buffer_pool fields record totals at the project level; this schema adds vintage and activity disaggregation and a serial-block ledger.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "buffer_pool_ledger": {
+          "type": "array",
+          "description": "Per-vintage, per-activity breakdown of buffer pool holdings. Each entry records the specific credits withheld, enabling the public disaggregated disclosure required by Criterion 9.4.",
+          "items": {
+            "type": "object",
+            "required": ["vintage_year", "activity_type", "quantity_in_buffer"],
+            "properties": {
+              "vintage_year": {
+                "type": "integer",
+                "minimum": 1990,
+                "description": "Vintage year of the carbon credits held in the buffer pool.",
+                "x-icvcm-criterion": "9.4"
+              },
+              "activity_type": {
+                "type": "string",
+                "description": "Mitigation activity type (e.g. 'avoided_deforestation', 'improved_forest_management', 'soil_carbon', 'wetland_restoration'). Should use the same vocabulary as PAD.mitigation.mitigation_type.",
+                "x-icvcm-criterion": "9.4"
+              },
+              "quantity_in_buffer": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of tCO2e credits currently held in the buffer pool for this vintage/activity combination.",
+                "x-icvcm-criterion": "9.4"
+              },
+              "serial_block_start": {
+                "type": "string",
+                "description": "Start of the serial number range of credits withheld in the buffer pool for this entry.",
+                "x-icvcm-criterion": "9.4"
+              },
+              "serial_block_end": {
+                "type": "string",
+                "description": "End of the serial number range of credits withheld in the buffer pool for this entry.",
+                "x-icvcm-criterion": "9.4"
+              },
+              "buffer_entry_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date the credits were deposited into the buffer pool.",
+                "x-icvcm-criterion": "9.4"
+              },
+              "buffer_release_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date the credits were released from the buffer pool, if applicable.",
+                "x-icvcm-criterion": "9.4"
+              },
+              "release_reason": {
+                "type": "string",
+                "enum": ["reversal_compensation", "crediting_period_expiry", "program_rule_change", "error_correction"],
+                "description": "Reason for buffer pool release, if the entry has been released.",
+                "x-icvcm-criterion": "9.4"
+              }
+            }
+          },
+          "x-icvcm-criterion": "9.4",
+          "x-icvcm-ccp": "B.3 Permanence"
+        }
+      }
+    }
+  }
+}

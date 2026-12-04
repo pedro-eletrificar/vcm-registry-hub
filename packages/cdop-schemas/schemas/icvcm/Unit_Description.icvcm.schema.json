@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vcm-registry-hub/schemas/icvcm/v0.1/Unit_Description.icvcm.schema.json",
+  "title": "Unit_Description — ICVCM CCP extensions",
+  "description": "Extensions to CDOP Unit_Description v2.1.0 required to assess compliance with ICVCM CCP criteria 2.1 (tracking) and 6.1–6.2 (no double counting). Fields in this schema complement base CDOP fields; both schemas apply to the same project.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "unit": {
+      "type": "object",
+      "properties": {
+        "retirement": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "retirement_purpose": {
+                "type": "string",
+                "description": "Standardised reason for retirement. Required by CCP Criterion 2.1 (a.2). 'voluntary_offsetting' covers general corporate or personal claims; 'net_zero_claim' is specifically for SBTi or net-zero target claims; 'compliance_offsetting' covers CORSIA or other regulated schemes.",
+                "enum": [
+                  "voluntary_offsetting",
+                  "net_zero_claim",
+                  "compliance_offsetting",
+                  "domestic_policy",
+                  "donation",
+                  "permanent_retirement",
+                  "buffer_replacement",
+                  "erroneous_issuance_remedy",
+                  "other"
+                ],
+                "x-icvcm-criterion": "2.1(a.2)",
+                "x-icvcm-ccp": "A.2 Tracking"
+              },
+              "retirement_purpose_detail": {
+                "type": "string",
+                "description": "Free-text elaboration on retirement_purpose, e.g. the specific regulatory framework or corporate commitment.",
+                "x-icvcm-criterion": "2.1(a.2)"
+              },
+              "beneficial_owner_name": {
+                "type": "string",
+                "description": "Legal name of the entity on whose behalf the credit was retired and who is making or recording the climate claim. Distinct from retirement_beneficiary in base CDOP, which captures the registry account holder (often a broker or intermediary). Required by CCP Criterion 2.1(a.1).",
+                "x-icvcm-criterion": "2.1(a.1)",
+                "x-icvcm-ccp": "A.2 Tracking"
+              },
+              "beneficial_owner_country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2 country code of the beneficial owner.",
+                "pattern": "^[A-Z]{2}$",
+                "x-icvcm-criterion": "2.1(a.1)"
+              },
+              "beneficial_owner_type": {
+                "type": "string",
+                "description": "Category of the beneficial owner, for aggregation and reporting.",
+                "enum": [
+                  "corporation",
+                  "financial_institution",
+                  "government",
+                  "ngo",
+                  "individual",
+                  "airline",
+                  "other"
+                ],
+                "x-icvcm-criterion": "2.1(a.1)"
+              },
+              "corresponding_adjustment_authorised": {
+                "type": "boolean",
+                "description": "Whether a host-country corresponding adjustment under Paris Agreement Article 6 covers this retirement. Null/absent means not applicable or unknown.",
+                "x-icvcm-criterion": "6.1",
+                "x-icvcm-ccp": "B.4 No double counting"
+              }
+            }
+          }
+        },
+        "cross_registry": {
+          "type": "object",
+          "description": "Cross-registry deduplication fields. Required to operationalise CCP Criterion 6.1 (no double issuance). Populated by the CAD Trust sync or manual review.",
+          "properties": {
+            "cad_trust_project_id": {
+              "type": "string",
+              "description": "Project ID on the CAD Trust platform (climateactiondata.org). Links this project to the cross-registry deduplication layer.",
+              "x-icvcm-criterion": "6.1",
+              "x-icvcm-ccp": "B.4 No double counting"
+            },
+            "double_issuance_flag": {
+              "type": "boolean",
+              "description": "True if a potential cross-registry double issuance has been detected for this credit block. Set by the deduplication job; triggers review workflow.",
+              "x-icvcm-criterion": "6.1"
+            },
+            "double_issuance_check_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Date the cross-registry deduplication check was last run for this project.",
+              "x-icvcm-criterion": "6.1"
+            },
+            "overlapping_registry": {
+              "type": "string",
+              "description": "Registry identifier where a potential duplicate issuance was detected.",
+              "x-icvcm-criterion": "6.1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

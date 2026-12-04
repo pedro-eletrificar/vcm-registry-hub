@@ -1,0 +1,22 @@
+{
+  "name": "vcm-registry-hub",
+  "version": "0.1.0",
+  "description": "Common voluntary carbon market registry interface: CDOP v2.1.0 + ICVCM CCP transparency extensions",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "docker compose up",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "db:migrate": "supabase db push",
+    "ingest:all": "pnpm -r --filter @vcm/ingestion ingest",
+    "ingest:verra": "tsx packages/ingestion/src/verra/index.ts",
+    "ingest:gold-standard": "tsx packages/ingestion/src/gold-standard/index.ts",
+    "ingest:acr": "tsx packages/ingestion/src/acr/index.ts",
+    "ingest:car": "tsx packages/ingestion/src/car/index.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vcm-registry-hub/schemas/icvcm/v0.1/Project_Approach_Details.icvcm.schema.json",
+  "title": "Project_Approach_Details — ICVCM CCP extensions",
+  "description": "Extensions to CDOP Project_Approach_Details v2.1.0 to track documentation completeness per CCP Criterion 3.1 (transparency) and program-level CCP approval status. The base CDOP 'documents' array can hold links to any project document; this schema adds typed completeness flags and CCP approval metadata.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "icvcm_compliance": {
+      "type": "object",
+      "description": "ICVCM CCP compliance metadata for this project. Maintained by registry program or by this platform's compliance assessment jobs.",
+      "properties": {
+        "ccp_approved_category": {
+          "type": "boolean",
+          "description": "Whether this project belongs to a category that has received ICVCM CCP approval under the program.",
+          "x-icvcm-criterion": "program-level"
+        },
+        "ccp_approval_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the project's category received CCP approval.",
+          "x-icvcm-criterion": "program-level"
+        },
+        "ccp_label_eligible": {
+          "type": "boolean",
+          "description": "Whether credits from this project are eligible for CCP labelling based on program and category approval status.",
+          "x-icvcm-criterion": "program-level"
+        },
+        "is_legacy_credit": {
+          "type": "boolean",
+          "description": "True if credits from this project predate the ICVCM CCP framework (issued before 2023). Legacy credits are not subject to CCP requirements retrospectively.",
+          "x-icvcm-criterion": "general"
+        },
+        "documentation_completeness": {
+          "type": "object",
+          "description": "Flags tracking availability of documents required by Criterion 3.1.",
+          "properties": {
+            "has_design_document": {
+              "type": "boolean",
+              "description": "Project Design Document (PDD) is publicly available. Criterion 3.1(a.2).",
+              "x-icvcm-criterion": "3.1(a.2)"
+            },
+            "has_calculation_spreadsheet": {
+              "type": "boolean",
+              "description": "GHG calculation spreadsheet enabling third-party replication is publicly available. Criterion 3.1(a.1) — the 'including calculation spreadsheets' requirement.",
+              "x-icvcm-criterion": "3.1(a.1)"
+            },
+            "calculation_spreadsheet_url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Direct URL to the GHG calculation spreadsheet.",
+              "x-icvcm-criterion": "3.1(a.1)"
+            },
+            "has_monitoring_report": {
+              "type": "boolean",
+              "description": "Most recent monitoring report is publicly available. Criterion 3.1(a.3) — required for reversal-risk categories.",
+              "x-icvcm-criterion": "3.1(a.3)"
+            },
+            "monitoring_report_url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Direct URL to the most recent monitoring report.",
+              "x-icvcm-criterion": "3.1(a.3)"
+            },
+            "monitoring_report_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Date of the most recent monitoring report.",
+              "x-icvcm-criterion": "3.1(a.3)"
+            },
+            "has_validation_report": {
+              "type": "boolean",
+              "description": "Third-party validation report is publicly available. Criterion 4.x.",
+              "x-icvcm-criterion": "4.x"
+            },
+            "has_verification_report": {
+              "type": "boolean",
+              "description": "Most recent third-party verification report is publicly available. Criterion 4.x.",
+              "x-icvcm-criterion": "4.x"
+            },
+            "has_stakeholder_consultation": {
+              "type": "boolean",
+              "description": "Evidence of stakeholder consultation prior to activity start date is publicly available. Criterion 8.3.",
+              "x-icvcm-criterion": "8.3"
+            },
+            "completeness_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Computed documentation completeness percentage: (available mandatory docs / total mandatory docs) × 100. Used for registry-wide compliance reporting.",
+              "x-icvcm-criterion": "3.1"
+            },
+            "last_assessed_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Date the documentation completeness assessment was last run for this project."
+            }
+          }
+        },
+        "missing_information_requests": {
+          "type": "array",
+          "description": "Log of public requests for missing information under Criterion 3.1(b).",
+          "items": {
+            "type": "object",
+            "required": ["request_date", "information_requested"],
+            "properties": {
+              "request_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "information_requested": {
+                "type": "string"
+              },
+              "response_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "response_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["open", "responded", "closed_no_response"]
+              }
+            }
+          },
+          "x-icvcm-criterion": "3.1(b)"
+        }
+      }
+    }
+  }
+}
