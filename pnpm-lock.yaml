@@ -6,7 +6,27 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    dependencies:
+      '@hono/node-server':
+        specifier: ^1.13.0
+        version: 1.19.19(hono@4.13.23)
+      hono:
+        specifier: ^4.6.0
+        version: 4.13.23
+      kysely:
+        specifier: ^0.27.4
+        version: 0.27.6
+      pg:
+        specifier: ^8.13.1
+        version: 8.23.1
+    devDependencies:
+      '@types/pg':
+        specifier: ^8.11.10
+        version: 8.23.1
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
 
   apps/api:
     dependencies:
