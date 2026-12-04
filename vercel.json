@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "cd apps/api && pnpm build",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/apps/api/api/index" }
+  ]
+}
